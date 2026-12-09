@@ -1,0 +1,43 @@
+# Notas personales y configuracion local
+notas/
+.claude/
+CLAUDE.md
+CLAUDE.local.md
+
+# Entornos de Python
+.venv/
+venv/
+env/
+__pycache__/
+*.py[cod]
+.ipynb_checkpoints/
+.python-version
+
+# Datos (se descargan desde los notebooks)
+data/raw/*
+data/processed/*
+!data/raw/.gitkeep
+!data/processed/.gitkeep
+
+# Modelos y checkpoints
+models/*
+!models/.gitkeep
+*.pt
+*.pth
+*.ckpt
+*.h5
+*.keras
+
+# Logs de entrenamiento
+runs/
+wandb/
+lightning_logs/
+
+# Credenciales
+kaggle.json
+.env
+
+# Sistema y editores
+.DS_Store
+.vscode/
+.idea/
