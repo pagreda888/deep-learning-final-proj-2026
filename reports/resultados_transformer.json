@@ -1,0 +1,26 @@
+{
+  "modelo": "Transformer encoder",
+  "dataset": "Beijing PM2.5",
+  "MAE": 25.025,
+  "RMSE": 42.488,
+  "R2": 0.794,
+  "rmse_por_horizonte": [
+    21.805,
+    32.035,
+    40.235,
+    45.78,
+    50.848,
+    55.04
+  ],
+  "mae_por_horizonte": [
+    12.179,
+    18.851,
+    24.349,
+    28.33,
+    31.843,
+    34.597
+  ],
+  "parametros": 101958,
+  "mejor_epoca": 6,
+  "minutos_entrenamiento": 0.8
+}
