@@ -61,11 +61,13 @@ def run_epoch(model, loader, loss_fn, device, optimizer=None, task="classificati
 
 
 def fit(model, train_loader, val_loader, loss_fn, optimizer, device, epochs=30,
-        task="classification", scheduler=None, patience=7, checkpoint_path=None):
+        task="classification", scheduler=None, patience=7, checkpoint_path=None,
+        log_every=5):
     """Entrena el modelo con early stopping sobre la loss de validación.
 
     Guarda el mejor estado en checkpoint_path (si se indica) y lo deja cargado
-    en el modelo al terminar. Devuelve un diccionario con el historial.
+    en el modelo al terminar. Imprime el progreso cada log_every épocas.
+    Devuelve un diccionario con el historial.
     """
     history = {"train_loss": [], "val_loss": [], "train_acc": [], "val_acc": []}
     best_loss, best_state, wait = float("inf"), None, 0
@@ -89,9 +91,12 @@ def fit(model, train_loader, val_loader, loss_fn, optimizer, device, epochs=30,
         msg = f"Época {epoch:3d} | train loss {tr_loss:.4f} | val loss {va_loss:.4f}"
         if task == "classification":
             msg += f" | train acc {tr_acc:.4f} | val acc {va_acc:.4f}"
-        print(f"{msg} | {time.time() - start:.1f}s")
+        improved = va_loss < best_loss
+        stopping = not improved and wait + 1 >= patience
+        if epoch == 1 or epoch % log_every == 0 or epoch == epochs or stopping:
+            print(f"{msg} | {time.time() - start:.1f}s")
 
-        if va_loss < best_loss:
+        if improved:
             best_loss, wait = va_loss, 0
             best_state = copy.deepcopy(model.state_dict())
             if checkpoint_path:

@@ -1,0 +1,11 @@
+{
+  "modelo": "MLP",
+  "dataset": "Dry Bean",
+  "accuracy_test": 0.9232,
+  "f1_macro_test": 0.9367,
+  "baseline_accuracy": 0.9218,
+  "baseline_f1_macro": 0.9349,
+  "mejor_epoca": 84,
+  "epocas_entrenadas": 99,
+  "parametros": 13191
+}

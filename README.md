@@ -2,7 +2,7 @@
 
 Implementación y evaluación de tres arquitecturas de redes neuronales profundas (MLP, CNN y RNN) sobre datasets de dominios distintos, más un modelo Transformer como implementación adicional. Todo el desarrollo se realizó en PyTorch.
 
-**Estudiante:** [Nombre completo]
+**Estudiante:** Pablo Agreda, carné 17001969
 
 ## Contenido del repositorio
 
