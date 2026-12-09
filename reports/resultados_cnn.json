@@ -1,0 +1,12 @@
+{
+  "modelo": "CNN",
+  "dataset": "EuroSAT RGB",
+  "accuracy_test": 0.978,
+  "f1_macro_test": 0.9775,
+  "baseline_accuracy": 0.6314,
+  "baseline_f1_macro": 0.6175,
+  "mejor_epoca": 25,
+  "epocas_entrenadas": 25,
+  "parametros": 1175786,
+  "minutos_entrenamiento": 4.0
+}
